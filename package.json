@@ -4,7 +4,6 @@
     "@start9labs/start-sdk": "5.0.1",
     "audiobookshelf-startos": "github:Start9Labs/audiobookshelf-startos#next",
     "bazarr-startos": "github:Start9-Community/bazarr-startos#next",
-    "chaptarr-startos": "github:sovsender/chaptarr-startos#next",
     "jellyfin-startos": "github:Start9Labs/jellyfin-startos#next",
     "lidarr-startos": "github:Start9Labs/lidarr-startos#next",
     "radarr-startos": "github:Start9Labs/radarr-startos#next",

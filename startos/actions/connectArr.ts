@@ -29,7 +29,7 @@ function connectionAction(id: ArrId) {
       ),
       warning: null,
       allowedStatuses: 'any',
-      group: null,
+      group: i18n('Connections'),
       visibility: 'enabled',
     },
     async ({ effects }) => {

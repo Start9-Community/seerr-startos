@@ -4,7 +4,7 @@ import { setInterfaces } from '../interfaces'
 import { versionGraph } from '../versions'
 import { actions } from '../actions'
 import { restoreInit } from '../backups'
-import { seed, tasks } from './setup'
+import { primaryUrlTask, seed, tasks } from './setup'
 
 export const init = sdk.setupInit(
   restoreInit,
@@ -14,6 +14,7 @@ export const init = sdk.setupInit(
   dependencies,
   seed,
   tasks,
+  primaryUrlTask,
 )
 
 export const uninit = sdk.setupUninit(versionGraph)

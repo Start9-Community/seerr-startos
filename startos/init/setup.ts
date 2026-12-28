@@ -3,9 +3,15 @@ import { storeJson } from '../fileModels/store.json'
 import { connectJellyfin } from '../actions/connectJellyfin'
 import { setAdminPassword } from '../actions/setAdminPassword'
 import { i18n } from '../i18n'
+import { primaryUrl } from '../primaryUrl'
 
 export const seed = sdk.setupOnInit(async (effects) => {
   await storeJson.merge(effects, {})
+})
+export const primaryUrlTask = primaryUrl.setupTask('important', {
+  reason: i18n(
+    'Choose the address Allseerr should use in notification and email links.',
+  ),
 })
 export const tasks = sdk.setupOnInit(async (effects) => {
   const state = await storeJson

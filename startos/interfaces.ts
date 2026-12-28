@@ -1,6 +1,7 @@
 import { sdk } from './sdk'
 import { i18n } from './i18n'
-import { uiHostId, uiPort } from './utils'
+import { primaryUrl } from './primaryUrl'
+import { uiHostId, uiInterfaceId, uiPort } from './utils'
 
 export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
   const origin = await sdk.MultiHost.of(effects, uiHostId).bindPort(uiPort, {
@@ -10,7 +11,7 @@ export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
     await origin.export([
       sdk.createInterface(effects, {
         name: i18n('Web Interface'),
-        id: 'ui',
+        id: uiInterfaceId,
         description: i18n('Media discovery, requests, and administration.'),
         type: 'ui',
         masked: false,
@@ -18,6 +19,7 @@ export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
         username: null,
         path: '',
         query: {},
+        preferredLauncherAddress: await primaryUrl.bestUsable(effects).const(),
       }),
     ]),
   ]

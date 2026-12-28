@@ -2,15 +2,19 @@ import { FileHelper } from '@start9labs/start-sdk'
 import { sdk } from './sdk'
 import { storeJson } from './fileModels/store.json'
 import { i18n } from './i18n'
+import { primaryUrl } from './primaryUrl'
 import {
   addArrMount,
+  appSettings,
   arrAddress,
   arrIds,
+  arrUrl,
   configMounts,
   jellyfinAddress,
-  jellyfinSettings,
+  jellyfinUrl,
   maintain,
   ready,
+  shelfAddress,
   uiPort,
 } from './utils'
 
@@ -46,21 +50,34 @@ export const main = sdk.setupMain(async ({ effects }) => {
             .const(effects)
         )?.trim()
       : null
-    connections[id] = desired ? { ...desired, address, apiKey } : null
-  }
-  for (const id of ['bazarr', 'chaptarr'] as const) {
-    const desired = store[id]
     connections[id] = desired
-      ? { ...desired, address: await arrAddress(effects, id).const() }
-      : desired
+      ? { ...desired, address, apiKey, url: await arrUrl(effects, id) }
+      : null
   }
+  connections.bazarr = store.bazarr
+    ? {
+        ...store.bazarr,
+        address: await arrAddress(effects, 'bazarr').const(),
+        url: await arrUrl(effects, 'bazarr'),
+      }
+    : store.bazarr
   await maintain(effects, {
     mode: 'reconcile',
     address,
+    jellyfinUrl: await jellyfinUrl(effects),
+    applicationUrl: (await primaryUrl.bestUsable(effects).const())?.replace(
+      /\/$/,
+      '',
+    ),
     email: store.email,
     adminPassword: store.adminPassword,
     ...connections,
-    audiobookshelf: store.audiobookshelf,
+    audiobookshelf: store.audiobookshelf
+      ? {
+          url: store.audiobookshelf,
+          address: await shelfAddress(effects).const(),
+        }
+      : store.audiobookshelf,
   })
   await sub.writeFile('/app/startos-root-ca.crt', await sdk.getRootCa(effects))
   return sdk.Daemons.of(effects)
@@ -87,9 +104,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
       ready: {
         display: i18n('Jellyfin Connection'),
         fn: async () => {
-          const key = await jellyfinSettings
-            .read((s) => s.jellyfin.apiKey)
-            .once()
+          const key = await appSettings.read((s) => s.jellyfin.apiKey).once()
           return ready(address && key ? `http://${address}/System/Info` : '', {
             Authorization: `MediaBrowser Client="Allseerr", Device="StartOS Health", DeviceId="seerr-health", Version="1", Token="${key ?? ''}"`,
           })

@@ -12,7 +12,7 @@ export const connectJellyfin = sdk.Action.withInput(
     ),
     warning: null,
     allowedStatuses: 'only-stopped',
-    group: null,
+    group: i18n('Connections'),
     visibility: 'enabled',
   },
   sdk.InputSpec.of({

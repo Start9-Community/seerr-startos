@@ -58,20 +58,6 @@ export const dependencies = sdk.Dependencies.of()
     }),
   )
   .addDependency(
-    sdk.Dependency.optional('chaptarr', {
-      description: i18n('Handles book and audiobook requests.'),
-      metadata: {
-        title: 'Chaptarr',
-        icon: 'node_modules/chaptarr-startos/icon.png',
-      },
-      versionRange: '>=0.9.1000:0',
-      kind: 'running',
-      healthChecks: ['primary'],
-      enabled: async ({ effects }) =>
-        !!(await storeJson.read((s) => s.chaptarr).const(effects)),
-    }),
-  )
-  .addDependency(
     sdk.Dependency.optional('bazarr', {
       description: i18n('Provides subtitles.'),
       metadata: {
@@ -87,7 +73,7 @@ export const dependencies = sdk.Dependencies.of()
   )
   .addDependency(
     sdk.Dependency.optional('audiobookshelf', {
-      description: i18n('Opens books in Audiobookshelf.'),
+      description: i18n('Holds the accounts you manage in User Access.'),
       metadata: {
         title: 'Audiobookshelf',
         icon: 'node_modules/audiobookshelf-startos/icon.svg',

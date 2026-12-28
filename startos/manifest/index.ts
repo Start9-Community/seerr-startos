@@ -1,5 +1,5 @@
 import { setupManifest } from '@start9labs/start-sdk'
-import { long, short, migrationWarning } from './i18n'
+import { long, migrationWarning, short } from './i18n'
 
 export const manifest = setupManifest({
   id: 'seerr',
@@ -12,13 +12,17 @@ export const manifest = setupManifest({
   description: { short, long },
   preDownloadAlert: {
     message: migrationWarning,
-    when: { sourceVersion: '=3.5.2:0' },
+    when: { sourceVersion: '>=3.5.2:0 && <3.5.3:0' },
   },
   volumes: ['main', 'startos'],
   images: {
     seerr: {
-      source: { dockerTag: 'ghcr.io/dancue44/allseerr:3.5.2.35' },
+      source: {
+        dockerTag:
+          'ghcr.io/dancue44/allseerr:3.5.2.35@sha256:24247327eb8dede521097eff3998bbb8591a40182cadbd9f5662b8d74cd5874f',
+      },
       arch: ['x86_64'],
+      emulateMissing: false,
     },
   },
 })
