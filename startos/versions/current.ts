@@ -1,7 +1,6 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
-import { storeJson } from '../fileModels/store.json'
+import { seerrRange } from '../manifest'
 import { migrationWarning } from '../manifest/i18n'
-import { appSettings } from '../utils'
 
 const changelog =
   'https://github.com/DanCue44/Allseerr/blob/v3.5.2.35/CHANGELOG.md'
@@ -50,14 +49,7 @@ ${migrationWarning.fr_FR}
     down: IMPOSSIBLE,
     other: {
       // Allseerr's own migrators upgrade the database and settings on start.
-      '>=3.5.2:0 && <3.5.3:0': {
-        up: async ({ effects }) => {
-          const url = await appSettings
-            .read((s) => s.main.applicationUrl)
-            .once()
-          if (url) await storeJson.merge(effects, { primaryUrl: url })
-        },
-      },
+      [seerrRange]: { up: async () => {} },
     },
   },
 })

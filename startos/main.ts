@@ -69,6 +69,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
       /\/$/,
       '',
     ),
+    urlChosen: !!store.primaryUrl,
     email: store.email,
     adminPassword: store.adminPassword,
     ...connections,

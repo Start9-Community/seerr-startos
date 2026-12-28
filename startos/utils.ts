@@ -71,15 +71,16 @@ async function uiUrls(
   const host = await sdk.host.get(effects, { packageId, hostId }).once()
   const address = host?.bindings[port]?.interfaces.ui?.addressInfo.nonLocal
   const rank = (h: T.HostnameInfo) =>
-    h.metadata.kind === 'public-domain'
-      ? 0
-      : h.hostname.endsWith('.local')
-        ? 1
-        : 2
+    !h.ssl
+      ? 3
+      : h.metadata.kind === 'public-domain'
+        ? 0
+        : h.hostname.endsWith('.local')
+          ? 1
+          : 2
   return (
     address
       ?.format('hostname-info')
-      .filter((h) => h.ssl)
       .sort((a, b) => rank(a) - rank(b))
       .map((h) => address.toUrl(h).replace(/\/$/, '')) ?? []
   )
@@ -255,7 +256,7 @@ async function run(input) {
       settings.jellyfin = { ...settings.jellyfin, ip: url.hostname, port: Number(url.port), useSsl: false, urlBase: '' };
     }
     settings.jellyfin.externalHostname ||= input.jellyfinUrl || '';
-    if (input.applicationUrl) settings.main.applicationUrl = input.applicationUrl;
+    if (input.applicationUrl && (input.urlChosen || !settings.main.applicationUrl)) settings.main.applicationUrl = input.applicationUrl;
     if (input.bazarr === null) {
       settings.bazarr = {hostname:'', port:0, apiKey:'', useSsl:false, urlBase:'', externalUrl:''};
     } else if (input.bazarr?.address) {
@@ -264,7 +265,7 @@ async function run(input) {
         externalUrl:settings.bazarr?.externalUrl || input.bazarr.url || ''};
     }
     if (input.audiobookshelf === null) {
-      settings.userAccess = { ...settings.userAccess, audiobookshelf: { url: '', publicUrl: '', apiKey: '', username: '', password: '' } };
+      settings.userAccess = { ...settings.userAccess, audiobookshelf: { url: '', publicUrl: '', apiKey: '', username: '', password: '', removed: true } };
     } else if (input.audiobookshelf?.address) {
       settings.userAccess = { ...settings.userAccess, audiobookshelf: { ...settings.userAccess.audiobookshelf,
         url: 'http://' + input.audiobookshelf.address, publicUrl: input.audiobookshelf.url, removed: false } };
@@ -339,9 +340,6 @@ export async function maintain(
 export const appSettings = FileHelper.json(
   { base: sdk.volumes.main, subpath: 'settings.json' },
   z.looseObject({
-    main: z
-      .looseObject({ applicationUrl: z.string().catch('') })
-      .catch({ applicationUrl: '' }),
     jellyfin: z
       .looseObject({ apiKey: z.string().catch('') })
       .catch({ apiKey: '' }),

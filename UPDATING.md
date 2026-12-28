@@ -24,4 +24,4 @@ The image is `linux/amd64` only. If a release adds `linux/arm64`, add it to `arc
 
 1. Set `images.seerr.source.dockerTag` to `ghcr.io/dancue44/allseerr:<version>@sha256:<digest>`, and the changelog link in `startos/versions/current.ts` to the new tag.
 2. The maintenance program in `startos/utils.ts` (`maintenanceScript`) requires the image's compiled modules under `/app/dist` directly. Compare the new release's `server/datasource.ts`, `server/entity/User.ts`, `server/constants/user.ts`, `server/lib/permissions.ts`, `server/constants/server.ts`, `server/lib/settings/index.ts`, and `server/api/jellyfin.ts` against the previous tag, and adjust the program wherever a module path, export, entity field or settings key it touches has moved.
-3. When `seerrVersion` in upstream's `allseerr.json` moves, raise the upper bound of the Seerr range in both `migrations.other` (`startos/versions/current.ts`) and `preDownloadAlert` (`startos/manifest/index.ts`).
+3. When `seerrVersion` in upstream's `allseerr.json` moves, set `seerrRange` in `startos/manifest/index.ts` to that release.

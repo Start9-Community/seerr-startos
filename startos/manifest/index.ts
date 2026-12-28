@@ -1,6 +1,9 @@
 import { setupManifest } from '@start9labs/start-sdk'
 import { long, migrationWarning, short } from './i18n'
 
+// Any package revision of the Seerr release Allseerr is based on.
+export const seerrRange = '>=3.5.2:0 && <=3.5.2:999'
+
 export const manifest = setupManifest({
   id: 'seerr',
   title: 'Allseerr',
@@ -12,7 +15,7 @@ export const manifest = setupManifest({
   description: { short, long },
   preDownloadAlert: {
     message: migrationWarning,
-    when: { sourceVersion: '>=3.5.2:0 && <3.5.3:0' },
+    when: { sourceVersion: seerrRange },
   },
   volumes: ['main', 'startos'],
   images: {
