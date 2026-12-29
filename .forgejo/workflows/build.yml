@@ -8,7 +8,7 @@ name: Build
       - synchronize
       - reopened
     branches:
-      - master
+      - allseerr
     paths-ignore:
       - '*.md'
 permissions: {}

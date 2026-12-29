@@ -8,7 +8,7 @@ export const dependencies = sdk.Dependencies.of()
       description: i18n('Provides media libraries and user authentication.'),
       metadata: {
         title: 'Jellyfin',
-        icon: 'https://raw.githubusercontent.com/Start9Labs/jellyfin-startos/c7de440424083f7305d9197d6f0dd44bb863713c/icon.svg',
+        icon: 'node_modules/jellyfin-startos/icon.svg',
       },
       versionRange: '>=12.4:4',
       kind: 'running',
@@ -20,7 +20,7 @@ export const dependencies = sdk.Dependencies.of()
       description: i18n('Handles movie requests.'),
       metadata: {
         title: 'Radarr',
-        icon: 'https://raw.githubusercontent.com/Start9Labs/radarr-startos/2808a06e7bdd1943ca8b5d04a72fe66b27b31cf5/icon.svg',
+        icon: 'node_modules/radarr-startos/icon.svg',
       },
       versionRange: '>=6.4.4.10685:7',
       kind: 'running',
@@ -34,12 +34,54 @@ export const dependencies = sdk.Dependencies.of()
       description: i18n('Handles television requests.'),
       metadata: {
         title: 'Sonarr',
-        icon: 'https://raw.githubusercontent.com/Start9Labs/sonarr-startos/37d0a2373eb2418cf308dbd4bf3aa22d08e1b42f/icon.svg',
+        icon: 'node_modules/sonarr-startos/icon.svg',
       },
       versionRange: '>=4.0.20.3014:9',
       kind: 'running',
       healthChecks: ['primary'],
       enabled: async ({ effects }) =>
         !!(await storeJson.read((s) => s.sonarr).const(effects)),
+    }),
+  )
+  .addDependency(
+    sdk.Dependency.optional('lidarr', {
+      description: i18n('Handles music requests.'),
+      metadata: {
+        title: 'Lidarr',
+        icon: 'node_modules/lidarr-startos/icon.png',
+      },
+      versionRange: '>=3.1.6.5079:6',
+      kind: 'running',
+      healthChecks: ['primary'],
+      enabled: async ({ effects }) =>
+        !!(await storeJson.read((s) => s.lidarr).const(effects)),
+    }),
+  )
+  .addDependency(
+    sdk.Dependency.optional('bazarr', {
+      description: i18n('Provides subtitles.'),
+      metadata: {
+        title: 'Bazarr',
+        icon: 'node_modules/bazarr-startos/icon.png',
+      },
+      versionRange: '>=1.6.3:0',
+      kind: 'running',
+      healthChecks: ['primary'],
+      enabled: async ({ effects }) =>
+        !!(await storeJson.read((s) => s.bazarr).const(effects)),
+    }),
+  )
+  .addDependency(
+    sdk.Dependency.optional('audiobookshelf', {
+      description: i18n('Holds the accounts you manage in User Access.'),
+      metadata: {
+        title: 'Audiobookshelf',
+        icon: 'node_modules/audiobookshelf-startos/icon.svg',
+      },
+      versionRange: '>=3.0.1:0',
+      kind: 'running',
+      healthChecks: ['primary'],
+      enabled: async ({ effects }) =>
+        !!(await storeJson.read((s) => s.audiobookshelf).const(effects)),
     }),
   )

@@ -7,19 +7,29 @@ import { ArrId, readArr } from '../utils'
 const profilesShape = z.array(
   z.looseObject({ id: z.number(), name: z.string() }),
 )
-const rootsShape = z.array(z.looseObject({ path: z.string() }))
+const rootsShape = z.array(
+  z.looseObject({
+    path: z.string(),
+    defaultMetadataProfileId: z.number().optional(),
+  }),
+)
 
 function connectionAction(id: ArrId) {
   return sdk.Action.withInput(
     `connect-${id}`,
     {
-      name: id === 'radarr' ? i18n('Connect Radarr') : i18n('Connect Sonarr'),
+      name:
+        id === 'radarr'
+          ? i18n('Connect Radarr')
+          : id === 'sonarr'
+            ? i18n('Connect Sonarr')
+            : i18n('Connect Lidarr'),
       description: i18n(
-        'Enable or disable the local connection. Choose an existing quality profile and root folder; the API key is provided automatically. Changes restart Seerr.',
+        'Enable or disable the local connection. Choose an existing quality profile and root folder; the API key is provided automatically. Changes restart Allseerr.',
       ),
       warning: null,
       allowedStatuses: 'any',
-      group: null,
+      group: i18n('Connections'),
       visibility: 'enabled',
     },
     async ({ effects }) => {
@@ -100,8 +110,26 @@ function connectionAction(id: ArrId) {
               'Create a root folder and quality profile in the selected service, then reopen this action.',
             ),
           )
+        const metadata =
+          id === 'lidarr'
+            ? profilesShape
+                .parse(await client.get('metadataprofile'))
+                .find((p) => p.id === root.defaultMetadataProfileId)
+            : null
+        if (id === 'lidarr' && !metadata)
+          throw new Error(
+            i18n(
+              'Check the default profiles and root folders in the selected service.',
+            ),
+          )
         await storeJson.merge(effects, {
           [id]: {
+            ...(metadata
+              ? {
+                  metadataProfileId: metadata.id,
+                  metadataProfileName: metadata.name,
+                }
+              : {}),
             profileId: profile.id,
             profileName: profile.name,
             rootFolder: root.path,
@@ -111,7 +139,7 @@ function connectionAction(id: ArrId) {
       return {
         version: '1',
         title: i18n('Connection Saved'),
-        message: i18n('The connection will be applied when Seerr starts.'),
+        message: i18n('The connection will be applied when Allseerr starts.'),
         result: null,
       }
     },
@@ -120,3 +148,4 @@ function connectionAction(id: ArrId) {
 
 export const connectRadarr = connectionAction('radarr')
 export const connectSonarr = connectionAction('sonarr')
+export const connectLidarr = connectionAction('lidarr')

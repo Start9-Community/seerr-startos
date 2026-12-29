@@ -1,38 +1,50 @@
-# Seerr
+# Allseerr
 
 ## Documentation
 
-- [Seerr user documentation](https://github.com/seerr-team/seerr/tree/develop/docs/using-seerr) — library settings, requests, user permissions, and notifications.
+- [Using Allseerr](https://github.com/DanCue44/Allseerr/tree/main/docs/using-seerr) — the upstream guide to settings, service connections, users, permissions and notifications.
 
 ## What you get on StartOS
 
-The Web Interface lets you discover movies and television, request additions to your Jellyfin library, and approve requests. Jellyfin is required. You can connect Radarr for movies and Sonarr for television without copying their addresses or API keys.
+Use Jellyfin accounts to request media for your household. Music and subtitles appear when you connect Lidarr and Bazarr. Each connection is optional except Jellyfin.
 
 ## Getting set up
 
-1. Finish Jellyfin’s setup and create an administrator account there. Add your media libraries in Jellyfin.
-2. Run **Connect Jellyfin** in Seerr. Enter that Jellyfin administrator’s username and password, and the email address you want to use to sign in to Seerr. A Jellyfin account with an empty password can leave the password field blank.
-3. Run **Set Admin Password** and save the generated Seerr password. This password is separate from your Jellyfin password.
-4. Open **Web Interface**, choose **Seerr** as the sign-in method, and use the email and generated password.
-5. In Seerr’s **Settings → Jellyfin**, select and sync the libraries you want Seerr to track.
-6. For automatic acquisition, configure root folders, quality profiles, indexers, and a download client in Radarr or Sonarr. Then run Seerr’s **Connect Radarr** or **Connect Sonarr** and choose a root folder and quality profile. If the choices are empty, finish setting up that service and reopen the action.
+1. Finish Jellyfin setup, create an administrator account and add your media libraries.
+2. Run **Connect Jellyfin**. Enter the Jellyfin administrator’s username and password and the email address you want to use for local sign-in.
+3. Run **Set Admin Password** and save the generated password separately from your Jellyfin password.
+4. Open **Web Interface**. Under **Or sign in with**, choose **Allseerr** (or your own title, if you set one) and sign in with that email and password.
+5. Run **Set Primary URL** and choose the address your household uses, so links in notifications and emails open for them. Until you do, messages have no links to Allseerr and people can’t reset a forgotten password by email.
+6. Select and sync your libraries in **Settings → Jellyfin**. Import users or allow new Jellyfin sign-ins in the user settings if you want others to request media.
 
-## Using Seerr
+## Using Allseerr
 
-### Web interface
+### Connect local services
 
-Search for a movie or series, open its details, and submit a request. Configure users, permissions, approvals, and notification providers in the web interface. New Jellyfin users are not automatically admitted by default; import users or enable new Jellyfin sign-ins in Seerr’s user settings.
+Configure storage, profiles, indexers and download clients in the services handling requests first. Changes to connections restart Allseerr. Reopen an action after fixing missing choices. Use these actions rather than **Connect your stack** in Allseerr. Allseerr offers to install apps, including NoBookEnds Sync, but cannot do so on StartOS.
 
-If a request fails because Radarr or Sonarr takes too long to respond, increase the API request timeout in Seerr’s network settings, then retry the failed request. A 60-second timeout can accommodate a slow first metadata lookup. Check the provider first: it may already have added the requested title.
+- **Connect Radarr**, **Connect Sonarr** and **Connect Lidarr** let you choose the quality profile and root folder for movies, series and music respectively. Lidarr uses the root folder’s default metadata profile. StartOS supplies the API keys.
+- **Connect Bazarr** uses the key from Bazarr’s **Settings → General**. Enable the subtitle languages you want in Bazarr. Connecting replaces the existing subtitle server.
+- **Connect Audiobookshelf** lets you manage people’s Audiobookshelf accounts from Allseerr. Choose the address they open it at. Then create an API key for an administrator in Audiobookshelf under **Settings → API Keys**, and in Allseerr open **Settings → User Access**, edit Audiobookshelf and enter the key. Disabling the connection clears the key.
 
-Discovery and metadata need internet access to TMDB. If you publish Seerr through a tunnel to keep your home IP private, send its outbound traffic through that tunnel too; metadata and notification providers otherwise see your home IP. Using a tunnel only to solve port forwarding requires no such change.
+Select **Disabled** in the relevant action to disconnect. Reserve names ending in ` (StartOS)` for managed servers. Additional servers and other request options can be configured in **Settings → Services**.
 
-### Actions
+### Manage access and requests
 
-- **Set Admin Password** generates a replacement Seerr password whenever you need to recover access. It interrupts Seerr briefly while the saved credential is applied. Save the returned password each time.
-- **Connect Radarr** and **Connect Sonarr** connect, disconnect, or change the managed root folder and quality profile. Changes restart Seerr. Other service entries you create in Seerr are retained; reserve the names `Radarr (StartOS)` and `Sonarr (StartOS)` for these connections. Do not change their connection details in Seerr: use these actions instead.
-- **Connect Jellyfin** reconnects a changed Jellyfin administrator account. Stop Seerr, run it, and start Seerr again. Your Seerr accounts and requests are preserved. Reconnecting disables admission of new Jellyfin users; you can enable it again in Seerr’s user settings.
+**Set Admin Password** replaces the local owner password and briefly interrupts service. To reconnect a changed Jellyfin administrator, stop Allseerr, run **Connect Jellyfin** and start Allseerr again. Reconnecting preserves requests and disables new Jellyfin sign-ins until you re-enable them.
+
+Search for a title and submit a request. If it fails, open **Settings → Stack** to check the receiving service. Allseerr checks connected apps every 10 minutes by default. Select **Check again** to refresh the results after fixing a problem.
+
+If the service was unreachable, Allseerr retries the request up to three times once the service responds again. Before retrying manually, check for pending retries and look for the title in the receiving service. A timed-out request may have succeeded there. Increase the API request timeout in Allseerr’s network settings if needed.
+
+In **User Access**, **Let new accounts download files** is enabled by default. Turn it off to allow reading and listening without file downloads for new non-admin accounts. Existing accounts keep their permissions. Under **People**, use **Can download files** to override the default for one person in one app.
+
+Discovery contacts online services including TMDB and MusicBrainz. If you publish Allseerr through a tunnel to hide your home IP, route outbound traffic through it too. Otherwise metadata and notification providers can see your home IP.
 
 ## Limitations
 
-This package uses Jellyfin as its media server. Plex and Emby are not selectable. Back up Jellyfin and the services holding your media separately: Seerr’s backup contains settings and requests, not media files.
+This package uses Jellyfin. Plex and Emby are unavailable.
+
+Book and audiobook requests are not available: they need a book service, and this package does not connect one.
+
+Switching from Seerr to Allseerr is one-way. To return to Seerr, uninstall Allseerr and restore a Seerr backup made before the switch. An Allseerr backup replaces the Seerr backup in the same place, so keep the Seerr one elsewhere.

@@ -1,6 +1,6 @@
 # Security Policy
 
-This policy covers the Seerr StartOS package, including its code, patches, and how it configures and runs Seerr. Follow the [Seerr security policy](https://github.com/seerr-team/seerr/security/policy) for vulnerabilities in Seerr itself.
+This policy covers the Allseerr flavor of the Seerr StartOS package, including how it configures and runs Allseerr. For vulnerabilities in the application, follow the [Allseerr security policy](https://github.com/DanCue44/Allseerr/security/policy). If the same issue affects Seerr, also follow the [Seerr security policy](https://github.com/seerr-team/seerr/security/policy).
 
 ## Reporting a vulnerability
 

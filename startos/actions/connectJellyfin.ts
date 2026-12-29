@@ -12,7 +12,7 @@ export const connectJellyfin = sdk.Action.withInput(
     ),
     warning: null,
     allowedStatuses: 'only-stopped',
-    group: null,
+    group: i18n('Connections'),
     visibility: 'enabled',
   },
   sdk.InputSpec.of({
@@ -28,7 +28,7 @@ export const connectJellyfin = sdk.Action.withInput(
       default: null,
     }),
     email: sdk.Value.text({
-      name: i18n('Seerr Login Email'),
+      name: i18n('Allseerr Login Email'),
       inputmode: 'email',
       required: true,
       default: null,
@@ -64,7 +64,7 @@ export const connectJellyfin = sdk.Action.withInput(
       version: '1',
       title: i18n('Jellyfin Connected'),
       message: i18n(
-        'Set the Seerr admin password next. Select libraries in Seerr after signing in.',
+        'Set the Allseerr admin password next. Select libraries in Allseerr after signing in.',
       ),
       result: null,
     }

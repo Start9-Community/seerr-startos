@@ -9,10 +9,10 @@ export const setAdminPassword = sdk.Action.withoutInput(
   async ({ effects }) => ({
     name: i18n('Set Admin Password'),
     description: i18n(
-      'Generate a new random password for the Seerr owner. This does not change your Jellyfin password.',
+      'Generate a new random password for the Allseerr owner. This does not change your Jellyfin password.',
     ),
     warning: (await storeJson.read((s) => s.adminPassword).const(effects))
-      ? i18n('Replaces the current Seerr admin password.')
+      ? i18n('Replaces the current Allseerr admin password.')
       : null,
     allowedStatuses: 'any',
     group: null,
@@ -31,7 +31,7 @@ export const setAdminPassword = sdk.Action.withoutInput(
     return {
       version: '1',
       title: i18n('Login Credentials'),
-      message: i18n('Save this password and use it to sign in to Seerr.'),
+      message: i18n('Save this password and use it to sign in to Allseerr.'),
       result: {
         type: 'group',
         value: [
