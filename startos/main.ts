@@ -65,11 +65,9 @@ export const main = sdk.setupMain(async ({ effects }) => {
     mode: 'reconcile',
     address,
     jellyfinUrl: await jellyfinUrl(effects),
-    applicationUrl: (await primaryUrl.bestUsable(effects).const())?.replace(
-      /\/$/,
-      '',
-    ),
-    urlChosen: !!store.primaryUrl,
+    applicationUrl:
+      store.primaryUrl &&
+      (await primaryUrl.bestUsable(effects).const())?.replace(/\/$/, ''),
     email: store.email,
     adminPassword: store.adminPassword,
     ...connections,

@@ -14,7 +14,7 @@ Use Jellyfin accounts to request media for your household. Music and subtitles a
 2. Run **Connect Jellyfin**. Enter the Jellyfin administrator’s username and password and the email address you want to use for local sign-in.
 3. Run **Set Admin Password** and save the generated password separately from your Jellyfin password.
 4. Open **Web Interface**. Under **Or sign in with**, choose **Allseerr** (or your own title, if you set one) and sign in with that email and password.
-5. Run **Set Primary URL** and choose the address your household uses, so links in notifications and emails open for them.
+5. Run **Set Primary URL** and choose the address your household uses, so links in notifications and emails open for them. Until you do, messages have no links to Allseerr and people can’t reset a forgotten password by email.
 6. Select and sync your libraries in **Settings → Jellyfin**. Import users or allow new Jellyfin sign-ins in the user settings if you want others to request media.
 
 ## Using Allseerr

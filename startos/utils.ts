@@ -256,7 +256,7 @@ async function run(input) {
       settings.jellyfin = { ...settings.jellyfin, ip: url.hostname, port: Number(url.port), useSsl: false, urlBase: '' };
     }
     settings.jellyfin.externalHostname ||= input.jellyfinUrl || '';
-    if (input.applicationUrl && (input.urlChosen || !settings.main.applicationUrl)) settings.main.applicationUrl = input.applicationUrl;
+    if (input.applicationUrl) settings.main.applicationUrl = input.applicationUrl;
     if (input.bazarr === null) {
       settings.bazarr = {hostname:'', port:0, apiKey:'', useSsl:false, urlBase:'', externalUrl:''};
     } else if (input.bazarr?.address) {
